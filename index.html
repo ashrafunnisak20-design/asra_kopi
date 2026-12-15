@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="theme-color" content="#2c1810" />
+  <meta name="description" content="ASRA Coffee - Specialty Coffee, Single Origin, dan Cozy Space. Nikmati kopi pilihan dengan suasana terbaik." />
+
+  <title>ASRA Coffee — Specialty Coffee & Cozy Space</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#2c1810',
+            roast: '#4a2c20',
+            caramel: '#c87d55',
+            cream: '#f8f1e5',
+            mochaSoft: '#efe3d3',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          },
+          animation: {
+            fadeUp: 'fadeUp 0.5s ease-out forwards',
+            floatSlow: 'floatSlow 3.5s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+    body {
+      overflow-x: hidden;
+    }
+    img {
+      -webkit-user-drag: none;
+    }
+    ::selection {
+      background: #c87d55;
+      color: white;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-cream via-mochaSoft to-amber-50 text-espresso min-h-screen flex flex-col">
+
+  <!-- ================================= -->
+  <!-- NAVBAR -->
+  <!-- ================================= -->
+  <header class="bg-espresso/95 backdrop-blur-md text-cream sticky top-0 z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+
+      <!-- LOGO -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="text-2xl animate-floatSlow">☕</span>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-caramel group-hover:text-amber-300 transition">
+            ASRA
+          </h1>
+          <p class="text-xs text-amber-200/80">
+            Single Origin • Cozy Space
+          </p>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAVIGATION -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#profil" class="hover:text-caramel transition">Profil Kopi</a>
+        <a href="#menu" class="hover:text-caramel transition">Menu & Harga</a>
+        <a href="#galeri" class="hover:text-caramel transition">Galeri</a>
+        <button
+          type="button"
+          onclick="openCartModal()"
+          class="relative flex items-center gap-1.5 bg-roast hover:bg-caramel text-cream px-3.5 py-2 rounded-full transition">
+          🛒 <span>Keranjang</span>
+          <span id="nav-cart-badge" class="bg-caramel text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <a href="#kontak"
+          class="bg-caramel hover:bg-amber-600 text-white font-semibold px-4 py-2 rounded-full transition shadow">
+          Kontak & Pesan
+        </a>
+      </nav>
+
+      <!-- MOBILE BUTTONS -->
+      <div class="flex items-center gap-3 md:hidden">
+        <button
+          type="button"
+          onclick="openCartModal()"
+          class="relative bg-roast text-cream px-3 py-1.5 rounded-full text-sm flex items-center gap-1"
+          aria-label="Buka keranjang">
+          🛒 <span id="mobile-cart-badge" class="bg-caramel text-white text-xs font-bold px-1.5 rounded-full">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          class="text-2xl text-cream hover:text-caramel transition px-1"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu">
+          ☰
+        </button>
+      </div>
+
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <div id="mobile-menu" class="hidden md:hidden bg-espresso border-t border-white/10 px-4 pb-5">
+      <nav class="flex flex-col text-sm font-medium">
+        <a href="#profil" class="block py-3 hover:text-caramel transition">Profil Kopi</a>
+        <a href="#menu" class="block py-3 hover:text-caramel transition">Menu & Harga</a>
+        <a href="#galeri" class="block py-3 hover:text-caramel transition">Galeri</a>
+        <a href="#kontak" class="block py-3 text-caramel hover:text-amber-300 transition">Kontak & Pesan</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================================= -->
+  <!-- HERO SECTION -->
+  <!-- ================================= -->
+  <section class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center w-full">
+    <div class="animate-fadeUp">
+      <span class="inline-block bg-roast/10 text-roast border border-roast/20 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        ✨ Seduhan Hangat Setiap Hari
+      </span>
+
+      <h2 class="text-4xl md:text-5xl font-extrabold text-espresso leading-tight mb-4">
+        Nikmati Kopi Pilihan dengan
+        <span class="text-caramel">Suasana Terbaik</span>
+      </h2>
+
+      <p class="text-roast/80 mb-6 leading-relaxed">
+        Dari biji Arabika pilihan Nusantara hingga racikan susu creamy favoritmu.
+        Tempat nyaman untuk bekerja, bersantai, dan berbagi cerita.
+      </p>
+
+      <!-- HERO BUTTONS -->
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="#menu"
+          class="bg-espresso hover:bg-roast text-cream font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+          ☕ Menu & Harga
+        </a>
+
+        <a
+          id="hero-wa-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="bg-caramel hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+          💬 Pesan via WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- HERO IMAGE -->
+    <div class="relative animate-fadeUp">
+      <img
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85"
+        alt="Kopi ASRA"
+        loading="eager"
+        class="rounded-3xl shadow-2xl w-full h-80 md:h-96 object-cover border-4 border-white/70"
+      />
+
+      <div class="absolute -bottom-4 -left-2 md:-left-4 bg-white/95 backdrop-blur px-5 py-3 rounded-2xl shadow-lg border border-amber-100">
+        <p class="text-xs text-roast/70 font-medium">Buka Setiap Hari</p>
+        <p class="text-sm font-bold text-espresso">09.00 — 23.00 WIB</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================= -->
+  <!-- PROFIL KEDAI -->
+  <!-- ================================= -->
+  <section id="profil" class="bg-roast text-cream py-14">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 items-center">
+      <div class="md:col-span-2">
+        <span class="text-caramel text-xs font-bold uppercase tracking-wider">Tentang Kami</span>
+        <h3 class="text-3xl font-bold mt-1 mb-4">Profil Kedai ASRA</h3>
+        <p class="text-amber-100/85 leading-relaxed mb-4">
+          Berdiri sejak 2023, ASRA hadir dengan misi menyajikan kopi lokal berkualitas tinggi—mulai dari Gayo, Toraja, hingga Kintamani—yang disangrai segar setiap minggu.
+        </p>
+        <p class="text-amber-100/85 leading-relaxed">
+          Dilengkapi Wi-Fi cepat, colokan di setiap meja, serta area indoor ber-AC dan outdoor yang sejuk untuk menemani produktivitas maupun waktu santaimu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-center">
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">100%</p>
+          <p class="text-xs text-amber-100/80 mt-1">Biji Kopi Lokal</p>
+        </div>
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">15+</p>
+          <p class="text-xs text-amber-100/80 mt-1">Varian Minuman</p>
+        </div>
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">Free</p>
+          <p class="text-xs text-amber-100/80 mt-1">High-Speed WiFi</p>
+        </div>
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">4.9★</p>
+          <p class="text-xs text-amber-100/80 mt-1">Rating Pelanggan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================= -->
+  <!-- MENU & DAFTAR HARGA -->
+  <!-- ================================= -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 py-16 w-full">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h3 class="text-3xl font-bold text-espresso">Menu Minuman & Daftar Harga</h3>
+        <p class="text-sm text-roast/75 mt-1">Pilih kategori atau masukkan ke keranjang untuk pesan sekaligus</p>
+      </div>
+
+      <!-- MENU FILTER -->
+      <div id="menu-filters" class="flex flex-wrap gap-2">
+        <button type="button" data-category="all" class="filter-btn bg-espresso text-cream px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
+          Semua
+        </button>
+        <button type="button" data-category="espresso" class="filter-btn bg-white/80 hover:bg-amber-100 text-espresso px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
+          Espresso Based
+        </button>
+        <button type="button" data-category="manual" class="filter-btn bg-white/80 hover:bg-amber-100 text-espresso px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
+          Manual Brew
+        </button>
+        <button type="button" data-category="non-kopi" class="filter-btn bg-white/80 hover:bg-amber-100 text-espresso px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">
+          Non-Kopi
+        </button>
+      </div>
+    </div>
+
+    <!-- MENU GRID -->
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ================================= -->
+  <!-- GALERI -->
+  <!-- ================================= -->
+  <section id="galeri" class="bg-mochaSoft/70 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-caramel text-xs font-bold uppercase tracking-wider">Our Moments</span>
+        <h3 class="text-3xl font-bold text-espresso mt-1">Galeri ASRA</h3>
+        <p class="text-sm text-roast/75 mt-1">Suasana hangat dan racikan kopi terbaik</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
+          alt="Latte Art"
+          loading="lazy"
+          class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&q=80"
+          alt="Interior Kedai"
+          loading="lazy"
+          class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=80"
+          alt="Manual Brew"
+          loading="lazy"
+          class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80"
+          alt="Es Kopi Susu"
+          loading="lazy"
+          class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300"
+        />
+      </div>
+
+      <p class="text-center text-xs text-roast/60 mt-5">
+        Klik foto untuk melihat gambar lebih besar.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================================= -->
+  <!-- KONTAK & FOOTER -->
+  <!-- ================================= -->
+  <footer id="kontak" class="bg-espresso text-cream py-12 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 items-center">
+      <div>
+        <h4 class="text-xl font-bold text-caramel">ASRA Coffee</h4>
+        <p class="text-sm text-amber-100/80 mt-2">Jl. Medan-Banda Aceh.</p>
+        <p class="text-sm text-amber-100/80 mt-1">Buka: 09.00 — 23.00 WIB</p>
+      </div>
+
+      <div>
+        <h5 class="font-semibold text-amber-200 mb-2">Kontak Kami</h5>
+        <p class="text-sm text-amber-100/80">
+          Instagram:
+          <a
+            href="https://www.instagram.com/kopisenjaasra.id/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-caramel transition underline">
+            @kopisenjaasra.id
+          </a>
+        </p>
+        <p class="text-sm text-amber-100/80 mt-1">
+          WhatsApp:
+          <a
+            id="footer-wa-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-caramel transition underline">
+            +62 823-9350-4639
+          </a>
+        </p>
+      </div>
+
+      <div class="md:text-right">
+        <a
+          id="footer-wa-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block bg-caramel hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg">
+          💬 Chat & Pesan via WA
+        </a>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 mt-10 pt-6 border-t border-white/10 text-center">
+      <p class="text-xs text-amber-100/60">© 2026 ASRA Coffee. All Rights Reserved.</p>
+      <p class="text-xs text-amber-100/40 mt-1">Made with ☕ and passion.</p>
+    </div>
+  </footer>
+
+  <!-- ================================= -->
+  <!-- FLOATING CART BUTTON -->
+  <!-- ================================= -->
+  <button
+    type="button"
+    onclick="openCartModal()"
+    id="floating-cart-btn"
+    class="fixed bottom-6 right-6 z-40 bg-espresso hover:bg-roast text-cream px-5 py-3.5 rounded-full shadow-2xl border-2 border-caramel flex items-center gap-2 font-semibold transition transform hover:scale-105">
+    <span>🛒 Pesanan</span>
+    <span id="floating-cart-badge" class="bg-caramel text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+  </button>
+
+  <!-- ================================= -->
+  <!-- MODAL KERANJANG PESANAN -->
+  <!-- ================================= -->
+  <div id="cart-modal" class="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-cream text-espresso w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-amber-200 flex flex-col max-h-[88vh]">
+      
+      <!-- Modal Header -->
+      <div class="bg-espresso text-cream px-6 py-4 flex items-center justify-between">
+        <h4 class="font-bold text-lg flex items-center gap-2">🛒 Keranjang Pesanan</h4>
+        <button type="button" onclick="closeCartModal()" class="text-2xl text-amber-200 hover:text-white leading-none">&times;</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="cart-items-container" class="p-6 overflow-y-auto space-y-4 flex-grow">
+        <!-- Item keranjang dirender via JS -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-mochaSoft/80 px-6 py-4 border-t border-amber-200">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-medium text-roast">Total Pembayaran:</span>
+          <span id="cart-total-price" class="text-xl font-extrabold text-espresso">Rp 0</span>
+        </div>
+
+        <div class="flex gap-2">
+          <button
+            type="button"
+            onclick="clearCart()"
+            class="px-4 py-3 rounded-xl border border-roast/30 text-roast hover:bg-roast/10 text-sm font-semibold transition">
+            Kosongkan
+          </button>
+          <button
+            type="button"
+            onclick="checkoutWhatsApp()"
+            class="flex-grow bg-caramel hover:bg-amber-600 text-white font-bold py-3 px-4 rounded-xl shadow transition">
+            💬 Kirim Pesanan ke WA
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================= -->
+  <!-- TOAST NOTIFIKASI -->
+  <!-- ================================= -->
+  <div id="toast" class="fixed bottom-20 right-6 z-50 bg-espresso text-cream text-sm px-4 py-2.5 rounded-xl shadow-lg border border-caramel opacity-0 pointer-events-none transition-opacity duration-300">
+    Ditambahkan ke keranjang!
+  </div>
+
+  <!-- ================================= -->
+  <!-- JAVASCRIPT -->
+  <!-- ================================= -->
+  <script>
+    // Nomor WhatsApp ASRA
+    const waNumber = "6282393504639";
+
+    // Data Menu Minuman (dilengkapi numericPrice untuk kalkulasi keranjang)
+    const menuItems = [
+      {
+        id: 1,
+        name: "Es Kopi Susu Senja",
+        category: "espresso",
+        price: "Rp 25.000",
+        numericPrice: 25000,
+        src: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80",
+        desc: "Perpaduan espresso Arabika, susu segar, dan gula aren organik."
+      },
+      {
+        id: 2,
+        name: "Cappuccino Klasik",
+        category: "espresso",
+        price: "Rp 20.000",
+        numericPrice: 20000,
+        src: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=900&q=80",
+        desc: "Espresso seimbang dengan steamed milk dan foam lembut."
+      },
+      {
+        id: 3,
+        name: "V60 Gayo Wine",
+        category: "manual",
+        price: "Rp 30.000",
+        numericPrice: 30000,
+        src: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+        desc: "Seduhan manual V60 dengan aroma buah-buahan yang cerah dan clean."
+      },
+      {
+        id: 4,
+        name: "Japanese Iced Coffee",
+        category: "manual",
+        price: "Rp 35.000",
+        numericPrice: 35000,
+        src: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80",
+        desc: "Manual brew dingin yang menyegarkan dengan karakter rasa floral."
+      },
+      {
+        id: 5,
+        name: "Matcha Latte Premium",
+        category: "non-kopi",
+        price: "Rp 28.000",
+        numericPrice: 28000,
+        src: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80",
+        desc: "Bubuk matcha Jepang autentik dengan susu creamy."
+      },
+      {
+        id: 6,
+        name: "Dark Chocolate Signature",
+        category: "non-kopi",
+        price: "Rp 30.000",
+        numericPrice: 30000,
+        src: "https://images.unsplash.com/photo-1542990253-0b8be2b6e9a3?auto=format&fit=crop&w=900&q=80",
+        desc: "Cokelat hitam pekat yang hangat atau dingin, cocok untuk semua suasana."
+      },
+      {
+        id: 7,
+        name: "Black Coffee Original",
+        category: "manual",
+        price: "Rp 20.000",
+        numericPrice: 20000,
+        src: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=80",
+        desc: "Kopi hitam pekat yang cocok untuk menemani pagi."
+      },
+      {
+        id: 8,
+        name: "Red Velvet Latte",
+        category: "non-kopi",
+        price: "Rp 28.000",
+        numericPrice: 28000,
+        src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+        desc: "Red velvet creamy dan menyegarkan untuk menemani harimu."
+      }
+    ];
+
+    // State Keranjang Belanja
+    let cart = [];
+
+    // Format Rupiah
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    // Link WhatsApp Satuan
+    function createWhatsAppLink(item) {
+      const message = `Halo ASRA, saya ingin memesan ${item.name} (${item.price}).`;
+      return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Inisialisasi Semua Tombol WhatsApp Statis
+    function initStaticWhatsAppButtons() {
+      const heroBtn = document.getElementById("hero-wa-btn");
+      const footerLink = document.getElementById("footer-wa-link");
+      const footerBtn = document.getElementById("footer-wa-btn");
+
+      if (heroBtn) {
+        heroBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent("Halo ASRA, saya ingin memesan minuman.")}`;
+      }
+      if (footerLink) {
+        footerLink.href = `https://wa.me/${waNumber}`;
+      }
+      if (footerBtn) {
+        footerBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent("Halo ASRA, saya ingin reservasi tempat atau memesan kopi.")}`;
+      }
+    }
+
+    // Render Menu
+    const menuGrid = document.getElementById("menu-grid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    function renderMenu(filter = "all") {
+      if (!menuGrid) return;
+      menuGrid.innerHTML = "";
+
+      const filtered = filter === "all"
+        ? menuItems
+        : menuItems.filter(item => item.category === filter);
+
+      if (filtered.length === 0) {
+        menuGrid.innerHTML = `<p class="col-span-full text-center text-roast py-10">Menu belum tersedia.</p>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = `
+          bg-white/90 backdrop-blur rounded-2xl overflow-hidden
+          shadow-md hover:shadow-xl border border-amber-100
+          transition duration-300 transform hover:-translate-y-1.5
+          flex flex-col animate-fadeUp
+        `;
+
+        const image = document.createElement("img");
+        image.src = item.src;
+        image.alt = item.name;
+        image.loading = "lazy";
+        image.className = "w-full h-48 object-cover";
+        image.onerror = () => {
+          image.src = "https://placehold.co/900x600/f8f1e5/4a2c20?text=ASRA+Coffee";
+        };
+
+        card.innerHTML = `
+          <div class="p-5 flex flex-col flex-grow">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-roast bg-mochaSoft px-2.5 py-0.5 rounded-full">
+                ${item.category}
+              </span>
+              <span class="text-caramel font-extrabold text-base">
+                ${item.price}
+              </span>
+            </div>
+
+            <h4 class="text-lg font-bold text-espresso mb-1">
+              ${item.name}
+            </h4>
+
+            <p class="text-roast/75 text-sm leading-relaxed mb-4 flex-grow">
+              ${item.desc}
+            </p>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="addToCart(${item.id})"
+                class="w-full text-center bg-caramel hover:bg-amber-600 text-white font-semibold py-2.5 px-2 rounded-xl text-xs sm:text-sm transition shadow-sm">
+                + Keranjang
+              </button>
+
+              <a
+                href="${createWhatsAppLink(item)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full text-center bg-espresso hover:bg-roast text-cream font-semibold py-2.5 px-2 rounded-xl text-xs sm:text-sm transition shadow-sm">
+                💬 Pesan WA
+              </a>
+            </div>
+          </div>
+        `;
+
+        card.insertBefore(image, card.firstChild);
+        menuGrid.appendChild(card);
+      });
+    }
+
+    // Filter Kategori Menu
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(button => {
+          button.classList.remove("bg-espresso", "text-cream");
+          button.classList.add("bg-white/80", "text-espresso");
+        });
+        btn.classList.remove("bg-white/80", "text-espresso");
+        btn.classList.add("bg-espresso", "text-cream");
+        renderMenu(btn.dataset.category);
+      });
+    });
+
+    // ==========================================
+    // FUNGSI KERANJANG BELANJA
+    // ==========================================
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.remove("opacity-0");
+      clearTimeout(window.toastTimeout);
+      window.toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0");
+      }, 2000);
+    }
+
+    function updateCartBadges() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const navBadge = document.getElementById("nav-cart-badge");
+      const mobileBadge = document.getElementById("mobile-cart-badge");
+      const floatingBadge = document.getElementById("floating-cart-badge");
+
+      if (navBadge) navBadge.textContent = totalQty;
+      if (mobileBadge) mobileBadge.textContent = totalQty;
+      if (floatingBadge) floatingBadge.textContent = totalQty;
+    }
+
+    function addToCart(itemId) {
+      const product = menuItems.find(m => m.id === itemId);
+      if (!product) return;
+
+      const existing = cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      updateCartBadges();
+      renderCartItems();
+      showToast(`✓ ${product.name} masuk keranjang`);
+    }
+
+    function changeQty(itemId, delta) {
+      const index = cart.findIndex(c => c.id === itemId);
+      if (index === -1) return;
+
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+
+      updateCartBadges();
+      renderCartItems();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartBadges();
+      renderCartItems();
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById("cart-items-container");
+      const totalEl = document.getElementById("cart-total-price");
+      if (!container || !totalEl) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-roast/70">
+            <p class="text-3xl mb-2">☕</p>
+            <p class="text-sm font-medium">Keranjang pesanan masih kosong.</p>
+            <p class="text-xs mt-1">Klik "+ Keranjang" pada menu untuk menambah minuman.</p>
+          </div>
+        `;
+        totalEl.textContent = "Rp 0";
+        return;
+      }
+
+      let totalPrice = 0;
+      container.innerHTML = cart.map(item => {
+        const subtotal = item.numericPrice * item.qty;
+        totalPrice += subtotal;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-amber-100 shadow-sm">
+            <div>
+              <h5 class="font-bold text-sm text-espresso">${item.name}</h5>
+              <p class="text-xs text-caramel font-semibold">${formatRupiah(item.numericPrice)} x ${item.qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-mochaSoft hover:bg-amber-200 font-bold text-espresso">-</button>
+              <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-espresso hover:bg-roast font-bold text-cream">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = formatRupiah(totalPrice);
+    }
+
+    function openCartModal() {
+      renderCartItems();
+      const modal = document.getElementById("cart-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeCartModal() {
+      const modal = document.getElementById("cart-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast("Keranjang masih kosong!");
+        return;
+      }
+
+      let total = 0;
+      const lines = cart.map((item, idx) => {
+        const sub = item.numericPrice * item.qty;
+        total += sub;
+        return `${idx + 1}. ${item.name} (${item.qty}x) = ${formatRupiah(sub)}`;
+      });
+
+      const message =
+        `Halo ASRA Coffee, saya ingin memesan:\n\n` +
+        lines.join("\n") +
+        `\n\n*Total: ${formatRupiah(total)}*\nTerima kasih!`;
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Tutup modal jika klik area gelap di luar kotak
+    document.getElementById("cart-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "cart-modal") closeCartModal();
+    });
+
+    // ==========================================
+    // NAVBAR MOBILE
+    // ==========================================
+    const mobileBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+        mobileBtn.textContent = isHidden ? "☰" : "✕";
+        mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileBtn.textContent = "☰";
+          mobileBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // ==========================================
+    // GALERI FOTO INTERAKTIF (LIGHTBOX)
+    // ==========================================
+    const galleryImages = document.querySelectorAll("#galeri img");
+
+    galleryImages.forEach(img => {
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => {
+        const overlay = document.createElement("div");
+        overlay.className = "fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-5 cursor-zoom-out";
+
+        const preview = document.createElement("img");
+        preview.src = img.src;
+        preview.alt = img.alt;
+        preview.className = "max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl";
+
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.innerHTML = "&times;";
+        closeButton.className = "absolute top-5 right-6 text-white text-4xl hover:text-caramel transition";
+        closeButton.setAttribute("aria-label", "Tutup gambar");
+
+        const closeOverlay = () => {
+          overlay.remove();
+          document.removeEventListener("keydown", onEsc);
+        };
+
+        const onEsc = (e) => {
+          if (e.key === "Escape") closeOverlay();
+        };
+
+        overlay.appendChild(preview);
+        overlay.appendChild(closeButton);
+        overlay.addEventListener("click", closeOverlay);
+        document.addEventListener("keydown", onEsc);
+
+        document.body.appendChild(overlay);
+      });
+    });
+
+    // ==========================================
+    // SMOOTH SCROLL NAVIGASI ANCHOR
+    // ==========================================
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", event => {
+        const targetId = link.getAttribute("href");
+        if (!targetId || targetId === "#") {
+          event.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const target = document.querySelector(targetId);
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // ==========================================
+    // RENDER AWAL
+    // ==========================================
+    initStaticWhatsAppButtons();
+    renderMenu("all");
+  </script>
+
+</body>
+</html>
