@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Senja — Specialty Coffee &amp; Cozy Space</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#2c1810',
+            roast: '#4a2c20',
+            caramel: '#c87d55',
+            cream: '#f8f1e5',
+            mochaSoft: '#efe3d3',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            }
+          },
+          animation: {
+            fadeUp: 'fadeUp 0.6s ease-out forwards',
+            floatSlow: 'floatSlow 3.5s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-br from-cream via-mochaSoft to-amber-50 text-espresso min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="bg-espresso/95 backdrop-blur-md text-cream sticky top-0 z-40 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="text-2xl animate-floatSlow">☕</span>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-caramel group-hover:text-amber-300 transition">ASRA</h1>
+          <p class="text-xs text-amber-200/80">Single Origin • Cozy Space</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#profil" class="hover:text-caramel transition">Profil kopi</a>
+        <a href="#menu" class="hover:text-caramel transition">Menu &amp; Harga</a>
+        <a href="#galeri" class="hover:text-caramel transition">Galeri</a>
+        <a href="#kontak" class="bg-caramel hover:bg-amber-600 text-white font-semibold px-4 py-2 rounded-full transition shadow">
+          Kontak &amp; Pesan
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div class="animate-fadeUp">
+      <span class="inline-block bg-roast/10 text-roast border border-roast/20 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        ✨ Seduhan Hangat Setiap Hari
+      </span>
+      <h2 class="text-4xl md:text-5xl font-extrabold text-espresso leading-tight mb-4">
+        Nikmati Kopi Pilihan dengan <span class="text-caramel">Suasana Terbaik</span>
+      </h2>
+      <p class="text-roast/80 mb-6 leading-relaxed">
+        Dari biji Arabika pilihan Nusantara hingga racikan susu creamy favoritmu. Tempat nyaman untuk bekerja, bersantai, dan berbagi cerita.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#menu" class="bg-espresso hover:bg-roast text-cream font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+          Menu &amp; Harga
+        </a>
+        <a href="https://wa.me/6281234567890?text=Halo%20Kopi%20Senja,%20saya%20ingin%20pesan%20minuman." target="_blank" class="bg-caramel hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+          Pesan via WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="relative animate-fadeUp">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Kopi Senja" class="rounded-3xl shadow-2xl w-full h-80 object-cover border-4 border-white/70" />
+      <div class="absolute -bottom-4 -left-4 bg-white/95 backdrop-blur px-5 py-3 rounded-2xl shadow-lg border border-amber-100">
+        <p class="text-xs text-roast/70 font-medium">Buka Setiap Hari</p>
+        <p class="text-sm font-bold text-espresso">09.00 — 23.00 WIB</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profil Kedai -->
+  <section id="profil" class="bg-roast text-cream py-14">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 items-center">
+      <div class="md:col-span-2">
+        <span class="text-caramel text-xs font-bold uppercase tracking-wider">Tentang Kami</span>
+        <h3 class="text-3xl font-bold mt-1 mb-4">Profil Kedai Kopi Senja</h3>
+        <p class="text-amber-100/85 leading-relaxed mb-4">
+          Berdiri sejak 2023, Kopi Senja hadir dengan misi menyajikan kopi lokal berkualitas tinggi—mulai dari Gayo, Toraja, hingga Kintamani—yang disangrai segar setiap minggu.
+        </p>
+        <p class="text-amber-100/85 leading-relaxed">
+          Dilengkapi Wi-Fi cepat, colokan di setiap meja, serta area indoor ber-AC dan outdoor yang sejuk untuk menemani produktivitas maupun waktu santaimu.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4 text-center">
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">100%</p>
+          <p class="text-xs text-amber-100/80 mt-1">Biji Kopi Lokal</p>
+        </div>
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">15+</p>
+          <p class="text-xs text-amber-100/80 mt-1">Varian Minuman</p>
+        </div>
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">Free</p>
+          <p class="text-xs text-amber-100/80 mt-1">High-Speed WiFi</p>
+        </div>
+        <div class="bg-espresso/70 p-5 rounded-2xl border border-amber-200/10">
+          <p class="text-3xl font-extrabold text-caramel">4.9★</p>
+          <p class="text-xs text-amber-100/80 mt-1">Rating Pelanggan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu & Daftar Harga -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 py-16 w-full">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h3 class="text-3xl font-bold text-espresso">Menu Minuman &amp; Daftar Harga</h3>
+        <p class="text-sm text-roast/75 mt-1">Pilih kategori untuk melihat daftar menu favorit</p>
+      </div>
+      <div id="menu-filters" class="flex flex-wrap gap-2">
+        <button data-category="all" class="filter-btn bg-espresso text-cream px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">Semua</button>
+        <button data-category="espresso" class="filter-btn bg-white/80 hover:bg-amber-100 text-espresso px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">Espresso Based</button>
+        <button data-category="manual" class="filter-btn bg-white/80 hover:bg-amber-100 text-espresso px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">Manual Brew</button>
+        <button data-category="non-kopi" class="filter-btn bg-white/80 hover:bg-amber-100 text-espresso px-4 py-2 rounded-full text-sm font-medium transition shadow-sm">Non-Kopi</button>
+      </div>
+    </div>
+
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Diisi oleh js/app.js -->
+    </div>
+  </section>
+
+  <!-- Galeri -->
+  <section id="galeri" class="bg-mochaSoft/70 py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h3 class="text-3xl font-bold text-espresso">Galeri Kedai</h3>
+        <p class="text-sm text-roast/75 mt-1">Suasana hangat dan racikan kopi di Kopi Senja</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="Latte Art" class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300" />
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=500&q=80" alt="Interior Kedai" class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300" />
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=500&q=80" alt="Manual Brew" class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300" />
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=500&q=80" alt="Es Kopi Susu" class="rounded-2xl h-48 w-full object-cover shadow-md hover:scale-105 transition duration-300" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak & Footer -->
+  <footer id="kontak" class="bg-espresso text-cream py-12 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 items-center">
+      <div>
+        <h4 class="text-xl font-bold text-caramel">Kopi Senja</h4>
+        <p class="text-sm text-amber-100/80 mt-2">Jl. Medan-Banda Aceh.</p>
+        <p class="text-sm text-amber-100/80">Buka: 09.00 — 23.00 WIB</p>
+      </div>
+      <div>
+        <h5 class="font-semibold text-amber-200 mb-2">Kontak Kami</h5>
+        <p class="text-sm text-amber-100/80">Instagram: @kopisenjaasra.id</p>
+        <p class="text-sm text-amber-100/80">WhatsApp: +62 823-9350-4639</p>
+      </div>
+      <div class="md:text-right">
+        <a href="https://wa.me/6282393504639?text=Halo%20Kopi%20Senja,%20saya%20ingin%20reservasi%20atau%20pesan%20kopi." target="_blank" class="inline-block bg-caramel hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl transition shadow-lg">
+          💬 Chat &amp; Pesan via WA
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
